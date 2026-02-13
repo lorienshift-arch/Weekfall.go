@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEEKFALL · Date Trainer v2</title>
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Weekfall">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0a0a0a;
+--card:#111;
+--accent:#ff9500;
+--text:#f0f0f0;
+--muted:#f0f0f0;
+--correct:#00ff88;
+--wrong:#ff3c3c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'Space Mono',monospace;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.title{
+font-family:'Bebas Neue',sans-serif;
+font-size:clamp(2rem,6vw,4rem);
+letter-spacing:.1em;
+color:var(--accent);
+margin-bottom:8px;
+}
+.subtitle{
+font-size:11px;
+color:var(--muted);
+letter-spacing:.2em;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+.mode-bar{
+display:flex;
+gap:12px;
+justify-content:center;
+margin-bottom:20px;
+}
+.mode-btn{
+background:none;
+border:1px solid var(--muted);
+color:var(--muted);
+padding:6px 18px;
+font-size:13px;
+cursor:pointer;
+}
+.mode-btn.active{
+border-color:var(--accent);
+color:var(--accent);
+background:rgba(255,149,0,0.1);
+}
+.card{
+background:var(--card);
+border:1px solid #222;
+padding:40px 48px;
+width:100%;
+max-width:560px;
+}
+.range-bar{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin-bottom:18px;
+}
+.range-btn{
+background:#1a1a1a;
+border:1px solid #666;
+color:var(--muted);
+font-size:10px;
+padding:5px 10px;
+cursor:pointer;
+}
+.range-btn.active, .range-btn:hover{
+border-color:var(--accent);
+color:var(--accent);
+}
+.custom-range{
+margin-bottom:24px;
+}
+.custom-row{
+display:flex;
+gap:6px;
+align-items:center;
+}
+.custom-row input{
+background:#1a1a1a;
+border:1px solid #666;
+color:var(--text);
+padding:6px;
+width:95px;
+font-family:'Space Mono',monospace;
+}
+.custom-row button{
+background:var(--accent);
+border:none;
+padding:6px 10px;
+cursor:pointer;
+font-size:11px;
+}
+.timed-setup, .timed-active, .timed-results{
+margin-bottom:20px;
+}
+.timed-setup{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+.q-input-row{
+display:flex;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+}
+.q-input-row input{
+background:#1a1a1a;
+border:1px solid #666;
+color:var(--text);
+padding:8px;
+width:100px;
+font-family:'Space Mono',monospace;
+}
+.start-timed-btn, .new-timed-btn{
+background:var(--accent);
+border:none;
+padding:12px 20px;
+font-family:'Bebas Neue',sans-serif;
+font-size:18px;
+cursor:pointer;
+width:100%;
+}
+.timer-panel{
+display:flex;
+justify-content:space-between;
+background:#1a1a1a;
+padding:12px 16px;
+margin-bottom:16px;
+border:1px solid #666;
+font-size:14px;
+}
+.timer{
+color:var(--accent);
+font-weight:bold;
+}
+.progress{
+color:var(--muted);
+}
+.results-box{
+background:#0f0f0f;
+border-left:4px solid var(--accent);
+padding:16px;
+margin-top:20px;
+}
+.results-box p{
+margin:8px 0;
+font-size:14px;
+}
+.results-box span{
+color:var(--accent);
+font-weight:bold;
+}
+.date-display{
+font-family:'Bebas Neue',sans-serif;
+font-size:clamp(2.8rem,10vw,5rem);
+margin:20px 0;
+}
+.day-buttons{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+margin-bottom:12px;
+}
+.day-btn{
+background:#1a1a1a;
+border:1px solid #666;
+color:var(--muted);
+padding:10px 4px;
+cursor:pointer;
+font-size:11px;
+transition:all 0.5s ease-out;
+}
+.day-btn.selected{
+border-color:var(--accent);
+color:var(--accent);
+}
+.day-btn.correct{
+background:var(--correct);
+border-color:var(--correct);
+color:#000;
+font-weight:bold;
+}
+.day-btn.wrong{
+background:var(--wrong);
+border-color:var(--wrong);
+color:#000;
+font-weight:bold;
+}
+.day-btn.fade-out{
+opacity:0;
+background:#1a1a1a;
+border-color:#666;
+color:var(--muted);
+}
+.submit-btn{
+width:100%;
+background:var(--accent);
+border:none;
+padding:14px;
+font-family:'Bebas Neue',sans-serif;
+font-size:18px;
+cursor:pointer;
+}
+.submit-btn:disabled{
+opacity:0.5;
+cursor:not-allowed;
+}
+.feedback{
+margin-top:15px;
+white-space:pre-line;
+font-size:12px;
+min-height:18px;
+}
+.stats-panel{
+margin-top:24px;
+border:1px solid #222;
+background:#0d0d0d;
+padding:18px 20px;
+}
+.stats-panel-title{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.1rem;
+color:var(--accent);
+letter-spacing:.12em;
+margin-bottom:14px;
+}
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-bottom:14px;
+}
+.stat-cell{
+background:#111;
+border:1px solid #222;
+padding:10px 8px;
+text-align:center;
+}
+.stat-value{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.8rem;
+line-height:1;
+}
+.stat-label{
+font-size:9px;
+color:#666;
+letter-spacing:.15em;
+text-transform:uppercase;
+margin-top:3px;
+}
+.acc-bar-wrap{
+margin-bottom:14px;
+}
+.acc-bar-label{
+display:flex;
+justify-content:space-between;
+font-size:10px;
+color:#666;
+margin-bottom:5px;
+letter-spacing:.1em;
+}
+.acc-bar-bg{
+background:#1a1a1a;
+height:6px;
+width:100%;
+}
+.acc-bar-fill{
+height:6px;
+width:0%;
+background:var(--accent);
+transition:width 0.4s ease,background 0.4s ease;
+}
+.streak-row{
+display:flex;
+gap:8px;
+}
+.streak-cell{
+flex:1;
+background:#111;
+border:1px solid #222;
+padding:8px 10px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+.streak-cell .s-label{
+font-size:9px;
+color:#666;
+letter-spacing:.12em;
+text-transform:uppercase;
+}
+.streak-cell .s-val{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.4rem;
+color:var(--accent);
+}
+.streak-cell .s-val.on-fire{
+color:#ff6b00;
+}
+#statsCorrect{color:var(--correct);transition:color 0.05s;}
+#statsWrong{color:var(--wrong);transition:color 0.05s;}
+#statsAcc{color:var(--accent);transition:color 0.05s;}
+.flash-correct{animation:flashCorrect 1.2s ease-out forwards;}
+.flash-wrong{animation:flashWrong 1.2s ease-out forwards;}
+@keyframes flashCorrect{
+0%{color:#fff;}
+30%{color:var(--correct);}
+100%{color:var(--correct);}
+}
+@keyframes flashWrong{
+0%{color:#fff;}
+30%{color:var(--wrong);}
+100%{color:var(--wrong);}
+}
+.hidden{
+display:none !important;
+}
+.modal-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:1000;
+}
+.modal{
+background:var(--card);
+border:2px solid var(--accent);
+padding:30px;
+max-width:500px;
+width:90%;
+}
+.modal h2{
+font-family:'Bebas Neue',sans-serif;
+color:var(--accent);
+font-size:2rem;
+margin-bottom:15px;
+}
+.modal p{
+margin-bottom:20px;
+line-height:1.6;
+}
+.modal-buttons{
+display:flex;
+gap:12px;
+}
+.modal-btn{
+flex:1;
+padding:12px;
+border:none;
+cursor:pointer;
+font-family:'Bebas Neue',sans-serif;
+font-size:16px;
+}
+.modal-btn.continue{
+background:var(--accent);
+color:#000;
+}
+.modal-btn.cancel{
+background:#333;
+color:var(--text);
+}
+.records-panel{
+width:100%;
+max-width:560px;
+margin-top:16px;
+background:var(--card);
+border:1px solid #222;
+padding:16px 20px;
+}
+.records-title{
+font-size:10px;
+letter-spacing:.2em;
+color:var(--accent);
+text-transform:uppercase;
+margin-bottom:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.records-reset-btn{
+background:none;
+border:1px solid #444;
+color:#666;
+font-size:9px;
+padding:3px 8px;
+cursor:pointer;
+letter-spacing:.1em;
+}
+.records-reset-btn:hover{color:var(--wrong);border-color:var(--wrong);}
+.records-grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr 1fr;
+gap:8px;
+}
+.record-cell{
+text-align:center;
+background:#1a1a1a;
+padding:10px 6px;
+border-radius:2px;
+}
+.record-val{
+font-family:'Bebas Neue',sans-serif;
+font-size:1.3rem;
+color:var(--correct);
+line-height:1;
+margin-bottom:4px;
+}
+.record-lbl{
+font-size:9px;
+color:#888;
+letter-spacing:.1em;
+text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+<div class="title">WEEKFALL</div>
+<div class="subtitle">Which day of the week is it?</div>
+<div class="mode-bar">
+<button id="modePractice" class="mode-btn active" onclick="switchMode('practice')">Practice</button>
+<button id="modeTimed" class="mode-btn" onclick="switchMode('timed')">Timed</button>
+</div>
+<div class="card" id="mainCard">
+<div id="practiceUI">
+  <div class="range-bar">
+    <button class="range-btn active" id="practiceEasyBtn" onclick="setRange(1582,2100,this)">Easy (1582-2100)</button>
+    <button class="range-btn" onclick="setRange(1582,4000,this)">Medium (1582-4000)</button>
+    <button class="range-btn" onclick="setRange(1582,10000,this)">Hard (1582-10000)</button>
+    <button class="range-btn" onclick="showPracticeCustomRange(this)">Custom</button>
+  </div>
+  <div id="practiceCustomRange" class="custom-range hidden">
+    <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Custom Range</div>
+    <div class="custom-row">
+      <input type="number" id="customMin" value="1582" min="-10000" max="1000000">
+      <span>to</span>
+      <input type="number" id="customMax" value="10000" min="-10000" max="1000000">
+      <button onclick="applyCustomRange('practice')">Apply</button>
+    </div>
+  </div>
+</div>
+<div id="timedUI" class="hidden">
+  <div id="timedSetupPanel" class="timed-setup">
+    <div class="range-bar">
+      <button class="range-btn active" onclick="setTimedRange(1582,2100,this)">Easy (1582-2100)</button>
+      <button class="range-btn" onclick="setTimedRange(1582,4000,this)">Medium (1582-4000)</button>
+      <button class="range-btn" onclick="setTimedRange(1582,10000,this)">Hard (1582-10000)</button>
+      <button class="range-btn" onclick="showTimedCustomRange(this)">Custom</button>
+    </div>
+    <div id="timedCustomRange" class="custom-range hidden">
+      <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">Custom Range</div>
+      <div class="custom-row">
+        <input type="number" id="timedCustomMin" value="-10000" min="-10000" max="10000">
+        <span>to</span>
+        <input type="number" id="timedCustomMax" value="10000" min="-10000" max="10000">
+        <button onclick="applyCustomRange('timed')">Apply</button>
+      </div>
+    </div>
+    <div class="q-input-row" style="margin-top:14px;">
+      <span style="color:var(--muted);">Number of questions:</span>
+      <input type="number" id="timedQuestionCount" value="10" min="1" max="200">
+    </div>
+    <button class="start-timed-btn" onclick="startTimedSession()">START TIMED SESSION</button>
+  </div>
+  <div id="timedActivePanel" class="timed-active hidden">
+    <div class="timer-panel">
+      <span class="timer" id="timerDisplay">00:00</span>
+      <span class="progress" id="progressDisplay">0 / 0</span>
+    </div>
+  </div>
+  <div id="timedResultsPanel" class="timed-results hidden">
+    <div class="results-box" id="timedResultsContent"></div>
+    <button class="new-timed-btn" onclick="resetTimedUI()">NEW SESSION</button>
+  </div>
+</div>
+<div class="date-display" id="dateDisplay">--</div>
+<div class="day-buttons" id="dayButtons"></div>
+<button class="submit-btn" onclick="handleSubmit()" id="submitBtn" disabled>CHECK</button>
+<div class="feedback" id="feedback"></div>
+<div class="stats-panel" id="statsPanel">
+  <div class="stats-panel-title">SESSION STATS</div>
+  <div class="stats-grid">
+    <div class="stat-cell">
+      <div class="stat-value" id="statsCorrect">0</div>
+      <div class="stat-label">Correct</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value" id="statsWrong">0</div>
+      <div class="stat-label">Wrong</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-value" id="statsAcc">—</div>
+      <div class="stat-label">Accuracy</div>
+    </div>
+  </div>
+  <div class="acc-bar-wrap">
+    <div class="acc-bar-label">
+      <span>Accuracy</span>
+      <span id="accBarPct">0 answered</span>
+    </div>
+    <div class="acc-bar-bg">
+      <div class="acc-bar-fill" id="accBarFill"></div>
+    </div>
+  </div>
+  <div class="streak-row">
+    <div class="streak-cell">
+      <span class="s-label">Current Streak</span>
+      <span class="s-val" id="statsCurStreak">0</span>
+    </div>
+    <div class="streak-cell">
+      <span class="s-label">Best Streak</span>
+      <span class="s-val" id="statsBestStreak">0</span>
+    </div>
+  </div>
+  <div class="streak-row timed-only-stat" id="timedLiveStats" style="margin-top:8px;display:none;">
+    <div class="streak-cell" style="flex:1;">
+      <span class="s-label">Real Avg</span>
+      <span class="s-val" id="statsLiveRealAvg" style="font-size:1.1rem;">—</span>
+    </div>
+    <div class="streak-cell" style="flex:1;">
+      <span class="s-label">Best Real Avg</span>
+      <span class="s-val" id="statsLiveBestRealAvg" style="font-size:1.1rem;color:var(--correct);">—</span>
+    </div>
+  </div>
+</div>
+</div>
+<div class="records-panel" id="recordsPanel">
+  <div class="records-title">ALL-TIME RECORDS <button class="records-reset-btn" onclick="resetRecords()">Reset</button></div>
+  <div class="records-grid">
+    <div class="record-cell">
+      <div class="record-val" id="recBestStreak">—</div>
+      <div class="record-lbl">Best Streak</div>
+    </div>
+    <div class="record-cell">
+      <div class="record-val" id="recTotalCorrect">—</div>
+      <div class="record-lbl">Total Correct</div>
+    </div>
+    <div class="record-cell">
+      <div class="record-val" id="recBestRealAvg">—</div>
+      <div class="record-lbl">Best Real Avg</div>
+    </div>
+    <div class="record-cell">
+      <div class="record-val" id="recBestStreakAvg">—</div>
+      <div class="record-lbl">Best Streak Avg</div>
+    </div>
+  </div>
+</div>
+<div id="calendarWarning" class="modal-overlay hidden">
+  <div class="modal">
+    <h2>Warning</h2>
+    <p>You are using dates before October 15, 1582. The Gregorian calendar was adopted on this date, so dates before this may not be historically accurate.</p>
+    <p>The day-of-week calculation will still work mathematically, but may not reflect actual historical days.</p>
+    <div class="modal-buttons">
+      <button class="modal-btn cancel" onclick="cancelPreGregorian()">Go Back</button>
+      <button class="modal-btn continue" onclick="confirmPreGregorian()">Continue Anyway</button>
+    </div>
+  </div>
+</div>
+<script>
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let rangeMin=1582,rangeMax=2100,currentDate=null,correctAnswer=null,selectedDay=null,correct=0,wrong=0,answerSubmitted=false;
+let currentStreak=0,bestStreak=0;
+let currentMode='practice';
+let timedSessionActive=false,timedTotalQuestions=10,timedRemaining=0,timedStartTime=null,timedTimerInterval=null,timedEnded=false;
+let timedRangeMin=1582,timedRangeMax=2100;
+let questionStartTime=null;
+let correctAnswerTimes=[];
+let streakStartIndex=0;
+let bestStreakAvgMs=null;
+let bestRealAvgMs=null;
+let pendingRange=null,pendingMode=null;
+
+// ── localStorage persistence ──────────────────────────────
+const LS_KEY = 'weekfall_records';
+
+function loadRecords(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+
+function saveRecords(rec){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(rec)); }catch(e){}
+}
+
+function updateRecords(newBestStreak, newBestRealAvgMs, newBestStreakAvgMs, sessionCorrect){
+  const rec = loadRecords();
+  let changed = false;
+
+  if(newBestStreak && (!rec.bestStreak || newBestStreak > rec.bestStreak)){
+    rec.bestStreak = newBestStreak; changed = true;
+  }
+  if(newBestRealAvgMs !== null && newBestRealAvgMs !== undefined &&
+     (!rec.bestRealAvgMs || newBestRealAvgMs < rec.bestRealAvgMs)){
+    rec.bestRealAvgMs = newBestRealAvgMs; changed = true;
+  }
+  if(newBestStreakAvgMs !== null && newBestStreakAvgMs !== undefined &&
+     (!rec.bestStreakAvgMs || newBestStreakAvgMs < rec.bestStreakAvgMs)){
+    rec.bestStreakAvgMs = newBestStreakAvgMs; changed = true;
+  }
+  if(sessionCorrect){
+    rec.totalCorrect = (rec.totalCorrect || 0) + sessionCorrect; changed = true;
+  }
+
+  if(changed) saveRecords(rec);
+  return rec;
+}
+
+function resetRecords(){
+  if(!confirm('Reset all-time records?')) return;
+  localStorage.removeItem(LS_KEY);
+  renderRecords(loadRecords());
+}
+
+function fmtMs(ms){
+  const s = ms/1000;
+  return s < 60 ? s.toFixed(1)+'s' : Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+}
+
+function renderRecords(rec){
+  document.getElementById('recBestStreak').textContent   = rec.bestStreak    || '—';
+  document.getElementById('recTotalCorrect').textContent = rec.totalCorrect  || '—';
+  document.getElementById('recBestRealAvg').textContent  = rec.bestRealAvgMs  ? fmtMs(rec.bestRealAvgMs)  : '—';
+  document.getElementById('recBestStreakAvg').textContent= rec.bestStreakAvgMs ? fmtMs(rec.bestStreakAvgMs) : '—';
+}
+// ─────────────────────────────────────────────────────────
+
+function isLeapYear(y){
+  if(y%400===0)return true;
+  if(y%100===0)return false;
+  return y%4===0;
+}
+
+function daysInMonth(m,y){
+  const normal=[0,31,28,31,30,31,30,31,31,30,31,30,31];
+  if(m!==2)return normal[m];
+  return isLeapYear(y)?29:28;
+}
+
+function getDayOfWeek(y,m,d){
+  if(m<3)y--;
+  const t=[0,3,2,5,0,3,5,1,4,6,2,4];
+  return (y+Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)+t[m-1]+d)%7;
+}
+
+function randomDate(min,max){
+  const year=min+Math.floor(Math.random()*(max-min+1));
+  const month=1+Math.floor(Math.random()*12);
+  const day=1+Math.floor(Math.random()*daysInMonth(month,year));
+  return {year,month,day};
+}
+
+function formatYear(year){
+  if(year<0)return Math.abs(year)+" BCE";
+  return year.toString();
+}
+
+function formatDate(date){
+  return MONTHS[date.month]+" "+date.day+", "+formatYear(date.year);
+}
+
+function showCalendarWarning(callback){
+  document.getElementById('calendarWarning').classList.remove('hidden');
+  window.pendingWarningCallback=callback;
+}
+
+function cancelPreGregorian(){
+  document.getElementById('calendarWarning').classList.add('hidden');
+  // If the user came from the custom range panel, hide it and restore previous active btn
+  if(pendingMode==='practice'){
+    document.getElementById('practiceCustomRange').classList.add('hidden');
+    // Re-activate the Easy button as safe default if nothing else is active
+    const activeBtns=document.querySelectorAll('#practiceUI .range-btn.active');
+    if(activeBtns.length===0){
+      document.getElementById('practiceEasyBtn').classList.add('active');
+    }
+  }
+  pendingRange=null;
+  pendingMode=null;
+  window.pendingWarningCallback=null;
+}
+
+function confirmPreGregorian(){
+  document.getElementById('calendarWarning').classList.add('hidden');
+  if(window.pendingWarningCallback){
+    window.pendingWarningCallback();
+    window.pendingWarningCallback=null;
+  }
+}
+
+function switchMode(mode){
+  currentMode=mode;
+  if(timedSessionActive||timedTimerInterval){
+    stopTimedSession();
+  }
+  resetAnswerState();
+  document.getElementById('modePractice').classList.toggle('active',mode==='practice');
+  document.getElementById('modeTimed').classList.toggle('active',mode==='timed');
+  if(mode==='practice'){
+    document.getElementById('practiceUI').classList.remove('hidden');
+    document.getElementById('timedUI').classList.add('hidden');
+    nextQuestion();
+  }else{
+    document.getElementById('practiceUI').classList.add('hidden');
+    document.getElementById('timedUI').classList.remove('hidden');
+    resetTimedUI();
+    document.getElementById('dateDisplay').textContent='--';
+    document.getElementById('feedback').textContent='';
+    document.getElementById('submitBtn').disabled=true;
+    clearDayButtons();
+  }
+}
+
+function resetAnswerState(){
+  answerSubmitted=false;
+  selectedDay=null;
+  document.getElementById('submitBtn').disabled=true;
+  document.getElementById('submitBtn').textContent='CHECK';
+  for(let i=0;i<7;i++){
+    const btn=document.getElementById('day'+i);
+    if(btn){
+      btn.classList.remove('selected','correct','wrong','fade-out');
+      btn.disabled=false;
+    }
+  }
+}
+
+function clearDayButtons(){
+  for(let i=0;i<7;i++){
+    const btn=document.getElementById('day'+i);
+    if(btn)btn.classList.remove('selected','correct','wrong','fade-out');
+  }
+}
+
+function showPracticeCustomRange(btn){
+  document.querySelectorAll('#practiceUI .range-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('practiceCustomRange').classList.remove('hidden');
+}
+
+function setRange(min,max,btn){
+  document.getElementById('practiceCustomRange').classList.add('hidden');
+  if(min<1582){
+    pendingRange={min,max};
+    pendingMode='practice';
+    showCalendarWarning(()=>{
+      rangeMin=pendingRange.min;
+      rangeMax=pendingRange.max;
+      document.querySelectorAll('#practiceUI .range-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      nextQuestion();
+    });
+  }else{
+    rangeMin=min;
+    rangeMax=max;
+    document.querySelectorAll('#practiceUI .range-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    nextQuestion();
+  }
+}
+
+function setTimedRange(min,max,btn){
+  if(min<1582){
+    pendingRange={min,max};
+    pendingMode='timed';
+    showCalendarWarning(()=>{
+      timedRangeMin=pendingRange.min;
+      timedRangeMax=pendingRange.max;
+      document.querySelectorAll('#timedSetupPanel .range-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('timedCustomRange').classList.add('hidden');
+    });
+  }else{
+    timedRangeMin=min;
+    timedRangeMax=max;
+    document.querySelectorAll('#timedSetupPanel .range-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('timedCustomRange').classList.add('hidden');
+  }
+}
+
+function showTimedCustomRange(btn){
+  document.querySelectorAll('#timedSetupPanel .range-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('timedCustomRange').classList.remove('hidden');
+}
+
+function applyCustomRange(mode){
+  let minInput,maxInput;
+  if(mode==='practice'){
+    minInput=document.getElementById('customMin');
+    maxInput=document.getElementById('customMax');
+  }else{
+    minInput=document.getElementById('timedCustomMin');
+    maxInput=document.getElementById('timedCustomMax');
+  }
+  
+  let min=parseInt(minInput.value);
+  let max=parseInt(maxInput.value);
+  if(isNaN(min)||isNaN(max))return;
+  if(min>max){
+    alert("Minimum must be smaller than maximum");
+    return;
+  }
+  if(min<-10000)min=-10000;
+  if(max>1000000)max=1000000;
+  
+  if(min<1582){
+    pendingRange={min,max};
+    pendingMode=mode;
+    showCalendarWarning(()=>{
+      if(pendingMode==='practice'){
+        rangeMin=pendingRange.min;
+        rangeMax=pendingRange.max;
+        document.querySelectorAll('#practiceUI .range-btn').forEach(b=>b.classList.remove('active'));
+        nextQuestion();
+      }else{
+        timedRangeMin=pendingRange.min;
+        timedRangeMax=pendingRange.max;
+      }
+    });
+  }else{
+    if(mode==='practice'){
+      rangeMin=min;
+      rangeMax=max;
+      document.querySelectorAll('#practiceUI .range-btn').forEach(b=>b.classList.remove('active'));
+      nextQuestion();
+    }else{
+      timedRangeMin=min;
+      timedRangeMax=max;
+    }
+  }
+}
+
+function resetTimedUI(){
+  document.getElementById('timedSetupPanel').classList.remove('hidden');
+  document.getElementById('timedActivePanel').classList.add('hidden');
+  document.getElementById('timedResultsPanel').classList.add('hidden');
+  document.getElementById('timedLiveStats').style.display='none';
+  document.querySelectorAll('#timedSetupPanel .range-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.getElementById('timedCustomRange').classList.add('hidden');
+  timedRangeMin=1582;
+  timedRangeMax=2100;
+  stopTimedSession();
+  timedSessionActive=false;
+  timedEnded=false;
+  correct=0;
+  wrong=0;
+  currentStreak=0;
+  bestStreak=0;
+  correctAnswerTimes=[];
+  streakStartIndex=0;
+  bestStreakAvgMs=null;
+  // bestRealAvgMs intentionally NOT reset — persists as best across rounds this session
+  questionStartTime=null;
+  updateStats();
+  document.getElementById('dateDisplay').textContent='--';
+  clearDayButtons();
+  document.getElementById('feedback').textContent='';
+  document.getElementById('submitBtn').disabled=true;
+  document.getElementById('submitBtn').textContent='CHECK';
+}
+
+function startTimedSession(){
+  let q=parseInt(document.getElementById('timedQuestionCount').value);
+  if(isNaN(q)||q<1)q=10;
+  if(q>200)q=200;
+  timedTotalQuestions=q;
+  timedRemaining=q;
+  timedSessionActive=true;
+  timedEnded=false;
+  correct=0;
+  wrong=0;
+  currentStreak=0;
+  bestStreak=0;
+  correctAnswerTimes=[];
+  streakStartIndex=0;
+  bestStreakAvgMs=null;
+  bestRealAvgMs=null;
+  questionStartTime=Date.now();
+  updateStats();
+  document.getElementById('timedSetupPanel').classList.add('hidden');
+  document.getElementById('timedActivePanel').classList.remove('hidden');
+  document.getElementById('timedResultsPanel').classList.add('hidden');
+  document.getElementById('timedLiveStats').style.display='flex';
+  document.getElementById('progressDisplay').textContent=`0 / ${timedTotalQuestions}`;
+  document.getElementById('timerDisplay').textContent='00:00';
+  timedStartTime=Date.now();
+  if(timedTimerInterval)clearInterval(timedTimerInterval);
+  timedTimerInterval=setInterval(updateTimer,200);
+  resetAnswerState();
+  generateNewDateForTimed();
+}
+
+function stopTimedSession(){
+  if(timedTimerInterval){
+    clearInterval(timedTimerInterval);
+    timedTimerInterval=null;
+  }
+  timedSessionActive=false;
+}
+
+function updateTimer(){
+  if(!timedStartTime)return;
+  const elapsedMs=Date.now()-timedStartTime;
+  const totalSeconds=Math.floor(elapsedMs/1000);
+  const minutes=Math.floor(totalSeconds/60);
+  const seconds=totalSeconds%60;
+  document.getElementById('timerDisplay').textContent=`${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+}
+
+function generateNewDateForTimed(){
+  currentDate=randomDate(timedRangeMin,timedRangeMax);
+  correctAnswer=getDayOfWeek(currentDate.year,currentDate.month,currentDate.day);
+  document.getElementById('dateDisplay').textContent=formatDate(currentDate);
+  answerSubmitted=false;
+  selectedDay=null;
+  for(let i=0;i<7;i++){
+    const btn=document.getElementById('day'+i);
+    btn.classList.remove('selected','correct','wrong','fade-out');
+    btn.disabled=false;
+  }
+  document.getElementById('submitBtn').disabled=true;
+  document.getElementById('submitBtn').textContent='CHECK';
+  document.getElementById('feedback').textContent='';
+  questionStartTime=Date.now();
+}
+
+function endTimedSession(){
+  stopTimedSession();
+  timedSessionActive=false;
+  timedEnded=true;
+
+  // Finalise best streak avg — if session ended mid-streak, evaluate it now
+  const finalStreakTimes=correctAnswerTimes.slice(streakStartIndex);
+  if(finalStreakTimes.length>0){
+    const finalStreakAvg=finalStreakTimes.reduce((a,b)=>a+b,0)/finalStreakTimes.length;
+    if(bestStreakAvgMs===null||finalStreakAvg<bestStreakAvgMs) bestStreakAvgMs=finalStreakAvg;
+  }
+
+  document.getElementById('timedActivePanel').classList.add('hidden');
+  document.getElementById('timedResultsPanel').classList.remove('hidden');
+  const elapsedMs=Date.now()-timedStartTime;
+  const totalSec=elapsedMs/1000;
+  const avgPerQuestion=totalSec/timedTotalQuestions;
+  const realAvg=(correct>0)?(totalSec/correct):0;
+
+  // Update best real avg — only at end of a completed round, persists across rounds this session
+  if(correct>0){
+    const realAvgMs=realAvg*1000;
+    if(bestRealAvgMs===null||realAvgMs<bestRealAvgMs) bestRealAvgMs=realAvgMs;
+  }
+
+  const fmtSec=sec=>{
+    const mins=Math.floor(sec/60);
+    const secs=(sec%60).toFixed(1);
+    return mins>0?`${mins}:${secs.padStart(4,'0')}s`:`${parseFloat(secs).toFixed(1)}s`;
+  };
+  const fmtMs=ms=>{
+    return fmtSec(ms/1000);
+  };
+
+  const bestRealAvgStr=bestRealAvgMs!==null?fmtMs(bestRealAvgMs):'—';
+  const bestStreakAvgStr=bestStreakAvgMs!==null?`${fmtMs(bestStreakAvgMs)} <small style="font-size:10px;color:#666;">(best streak: ${bestStreak})</small>`:'—';
+
+  document.getElementById('timedResultsContent').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+      <div style="background:#111;border:1px solid #222;padding:12px;">
+        <div style="font-size:9px;color:#666;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;">Total Time</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);">${fmtSec(totalSec)}</div>
+      </div>
+      <div style="background:#111;border:1px solid #222;padding:12px;">
+        <div style="font-size:9px;color:#666;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;">Avg / Question</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);">${fmtSec(avgPerQuestion)}</div>
+      </div>
+      <div style="background:#111;border:1px solid #222;padding:12px;">
+        <div style="font-size:9px;color:#666;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;">Real Average</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--correct);">${fmtSec(realAvg)}</div>
+      </div>
+      <div style="background:#111;border:1px solid #222;padding:12px;">
+        <div style="font-size:9px;color:#666;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;">Best Real Avg</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--correct);">${bestRealAvgStr}</div>
+      </div>
+    </div>
+    <div style="background:#111;border:1px solid #222;border-left:3px solid var(--accent);padding:12px;margin-bottom:10px;">
+      <div style="font-size:9px;color:#666;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;">Best Streak Avg Time</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);">${bestStreakAvgStr}</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);display:flex;gap:16px;">
+      <span>✓ Correct: <strong style="color:var(--correct)">${correct}</strong></span>
+      <span>✗ Wrong: <strong style="color:var(--wrong)">${wrong}</strong></span>
+      <span>Best Streak: <strong style="color:var(--accent)">${bestStreak}</strong></span>
+    </div>`;
+  document.getElementById('submitBtn').disabled=true;
+  for(let i=0;i<7;i++)document.getElementById('day'+i).disabled=true;
+
+  // ── Save to localStorage ──
+  const rec = updateRecords(bestStreak, bestRealAvgMs, bestStreakAvgMs, correct);
+  renderRecords(rec);
+}
+
+function buildButtons(){
+  const container=document.getElementById('dayButtons');
+  for(let i=0;i<7;i++){
+    const b=document.createElement('button');
+    b.className="day-btn";
+    b.innerHTML=i+"<br>"+DAYS[i].slice(0,3);
+    b.onclick=()=>selectDay(i);
+    b.id="day"+i;
+    container.appendChild(b);
+  }
+}
+
+function selectDay(idx){
+  if(answerSubmitted)return;
+  selectedDay=idx;
+  for(let i=0;i<7;i++){
+    document.getElementById('day'+i).classList.toggle('selected',i===idx);
+  }
+  if(timedSessionActive){
+    checkAnswerTimed();
+  }else{
+    document.getElementById('submitBtn').disabled=false;
+  }
+}
+
+function handleSubmit(){
+  if(answerSubmitted){
+    nextQuestion();
+  }else{
+    checkAnswer();
+  }
+}
+
+function checkAnswerTimed(){
+  if(selectedDay===null)return;
+  answerSubmitted=true;
+  const isCorrect=selectedDay===correctAnswer;
+  const answerMs=questionStartTime?Date.now()-questionStartTime:0;
+
+  if(isCorrect){
+    correct++;
+    correctAnswerTimes.push(answerMs);
+    document.getElementById('day'+selectedDay).classList.add('correct');
+
+  }else{
+    // Streak just broke — check if the finished streak is the best streak avg
+    const streakTimes=correctAnswerTimes.slice(streakStartIndex);
+    if(streakTimes.length>0){
+      const streakAvg=streakTimes.reduce((a,b)=>a+b,0)/streakTimes.length;
+      if(bestStreakAvgMs===null||streakAvg<bestStreakAvgMs) bestStreakAvgMs=streakAvg;
+    }
+    streakStartIndex=correctAnswerTimes.length; // next correct starts a new streak window
+    wrong++;
+    document.getElementById('day'+selectedDay).classList.add('wrong');
+    document.getElementById('day'+correctAnswer).classList.add('correct');
+  }
+
+  updateStats(isCorrect?'correct':'wrong');
+
+  // Disable buttons
+  for(let i=0;i<7;i++){
+    document.getElementById('day'+i).disabled=true;
+  }
+
+  // Update progress
+  timedRemaining--;
+  const answered=timedTotalQuestions-timedRemaining;
+  document.getElementById('progressDisplay').textContent=`${answered} / ${timedTotalQuestions}`;
+
+  // Check if done
+  if(timedRemaining<=0){
+    endTimedSession();
+  }else{
+    // Show next question immediately
+    generateNewDateForTimed();
+  }
+}
+
+function checkAnswer(){
+  if(selectedDay===null)return;
+  answerSubmitted=true;
+  const isCorrect=selectedDay===correctAnswer;
+  if(isCorrect){
+    correct++;
+    document.getElementById('day'+selectedDay).classList.add('correct');
+    document.getElementById('feedback').textContent='Correct!';
+    // Save total correct to localStorage
+    const rec = updateRecords(0, null, null, 1);
+    renderRecords(rec);
+  }else{
+    wrong++;
+    document.getElementById('day'+selectedDay).classList.add('wrong');
+    document.getElementById('day'+correctAnswer).classList.add('correct');
+    document.getElementById('feedback').textContent=`Wrong. The correct answer was ${DAYS[correctAnswer]}.`;
+  }
+  for(let i=0;i<7;i++){
+    document.getElementById('day'+i).disabled=true;
+  }
+  document.getElementById('submitBtn').textContent='NEXT';
+  updateStats(isCorrect?'correct':'wrong');
+}
+
+function nextQuestion(){
+  currentDate=randomDate(rangeMin,rangeMax);
+  correctAnswer=getDayOfWeek(currentDate.year,currentDate.month,currentDate.day);
+  document.getElementById('dateDisplay').textContent=formatDate(currentDate);
+  resetAnswerState();
+  document.getElementById('feedback').textContent='';
+}
+
+function updateStats(flash){
+  const total=correct+wrong;
+  const pct=total===0?'—':Math.round((correct/total)*100)+'%';
+  const pctNum=total===0?0:Math.round((correct/total)*100);
+
+  // Update streak
+  if(flash==='correct'){
+    currentStreak++;
+    if(currentStreak>bestStreak){
+      bestStreak=currentStreak;
+      // Save best streak immediately for practice mode
+      if(!timedSessionActive){
+        const rec = updateRecords(bestStreak, null, null, 0);
+        renderRecords(rec);
+      }
+    }
+  }else if(flash==='wrong'){
+    currentStreak=0;
+  }
+
+  // Update values
+  document.getElementById('statsCorrect').textContent=correct;
+  document.getElementById('statsWrong').textContent=wrong;
+  document.getElementById('statsAcc').textContent=pct;
+  document.getElementById('statsCurStreak').textContent=currentStreak;
+  document.getElementById('statsBestStreak').textContent=bestStreak;
+
+  // Fire streak style
+  const curEl=document.getElementById('statsCurStreak');
+  curEl.classList.toggle('on-fire',currentStreak>=5);
+
+  // Live timed real avg display
+  if(timedSessionActive){
+    const fmtMs=ms=>{const s=ms/1000;return s<60?s.toFixed(1)+'s':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');};
+    const elapsedNow=timedStartTime?Date.now()-timedStartTime:0;
+    const liveRealAvg=correct>0?elapsedNow/correct:null;
+    document.getElementById('statsLiveRealAvg').textContent=liveRealAvg!==null?fmtMs(liveRealAvg):'—';
+    document.getElementById('statsLiveBestRealAvg').textContent=bestRealAvgMs!==null?fmtMs(bestRealAvgMs):'—';
+  }
+
+  // Accuracy bar
+  const fill=document.getElementById('accBarFill');
+  fill.style.width=pctNum+'%';
+  if(pctNum>=80)fill.style.background='var(--correct)';
+  else if(pctNum>=50)fill.style.background='var(--accent)';
+  else fill.style.background='var(--wrong)';
+  document.getElementById('accBarPct').textContent=total===0?'0 answered':total+' answered';
+
+  // Flash animations
+  if(flash==='correct'){
+    const el=document.getElementById('statsCorrect');
+    el.classList.remove('flash-correct','flash-wrong');
+    void el.offsetWidth;
+    el.classList.add('flash-correct');
+  }else if(flash==='wrong'){
+    const el=document.getElementById('statsWrong');
+    el.classList.remove('flash-correct','flash-wrong');
+    void el.offsetWidth;
+    el.classList.add('flash-wrong');
+  }
+}
+
+buildButtons();
+nextQuestion();
+renderRecords(loadRecords());
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js')
+      .then(()=>console.log('Weekfall SW registered'))
+      .catch(e=>console.log('SW failed:',e));
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#111111"/>
+      <stop offset="100%" style="stop-color:#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="fadeTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1"/>
+      <stop offset="60%" style="stop-color:#0a0a0a;stop-opacity:0"/>
+    </linearGradient>
+    <linearGradient id="fadeBot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:0"/>
+      <stop offset="60%" style="stop-color:#0a0a0a;stop-opacity:1"/>
+    </linearGradient>
+    <clipPath id="roundedClip">
+      <rect width="512" height="512" rx="100" ry="100"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="100" ry="100" fill="url(#bg)"/>
+  <g clip-path="url(#roundedClip)" font-family="'Space Mono', monospace" font-weight="700" text-anchor="middle">
+    <text x="75"  y="80"  font-size="38" fill="#ff9500" opacity="0.15">1</text>
+    <text x="75"  y="130" font-size="38" fill="#ff9500" opacity="0.25">9</text>
+    <text x="75"  y="180" font-size="38" fill="#ff9500" opacity="0.4">2</text>
+    <text x="75"  y="230" font-size="38" fill="#ff9500" opacity="0.6">0</text>
+    <text x="75"  y="280" font-size="38" fill="#ff9500" opacity="0.8">3</text>
+    <text x="75"  y="330" font-size="38" fill="#ff9500" opacity="1.0">1</text>
+    <text x="75"  y="380" font-size="38" fill="#ff9500" opacity="0.5">4</text>
+    <text x="75"  y="430" font-size="38" fill="#ff9500" opacity="0.2">7</text>
+    <text x="150" y="55"  font-size="38" fill="#f0f0f0" opacity="0.1">5</text>
+    <text x="150" y="105" font-size="38" fill="#f0f0f0" opacity="0.2">N</text>
+    <text x="150" y="155" font-size="38" fill="#f0f0f0" opacity="0.35">0</text>
+    <text x="150" y="205" font-size="38" fill="#f0f0f0" opacity="0.55">V</text>
+    <text x="150" y="255" font-size="38" fill="#f0f0f0" opacity="0.75">2</text>
+    <text x="150" y="305" font-size="38" fill="#f0f0f0" opacity="0.95">8</text>
+    <text x="150" y="355" font-size="38" fill="#f0f0f0" opacity="0.45">1</text>
+    <text x="150" y="405" font-size="38" fill="#f0f0f0" opacity="0.2">3</text>
+    <text x="150" y="455" font-size="38" fill="#f0f0f0" opacity="0.1">6</text>
+    <text x="256" y="70"  font-size="38" fill="#ff9500" opacity="0.1">W</text>
+    <text x="256" y="120" font-size="38" fill="#ff9500" opacity="0.2">E</text>
+    <text x="256" y="170" font-size="38" fill="#ff9500" opacity="0.4">D</text>
+    <text x="256" y="220" font-size="38" fill="#ff9500" opacity="0.65">2</text>
+    <text x="256" y="270" font-size="38" fill="#ff9500" opacity="0.85">0</text>
+    <text x="256" y="320" font-size="38" fill="#ff9500" opacity="1.0">2</text>
+    <text x="256" y="370" font-size="38" fill="#ff9500" opacity="0.55">5</text>
+    <text x="256" y="420" font-size="38" fill="#ff9500" opacity="0.25">9</text>
+    <text x="256" y="470" font-size="38" fill="#ff9500" opacity="0.1">1</text>
+    <text x="362" y="60"  font-size="38" fill="#f0f0f0" opacity="0.1">8</text>
+    <text x="362" y="110" font-size="38" fill="#f0f0f0" opacity="0.2">J</text>
+    <text x="362" y="160" font-size="38" fill="#f0f0f0" opacity="0.4">U</text>
+    <text x="362" y="210" font-size="38" fill="#f0f0f0" opacity="0.6">L</text>
+    <text x="362" y="260" font-size="38" fill="#f0f0f0" opacity="0.8">1</text>
+    <text x="362" y="310" font-size="38" fill="#f0f0f0" opacity="1.0">4</text>
+    <text x="362" y="360" font-size="38" fill="#f0f0f0" opacity="0.5">6</text>
+    <text x="362" y="410" font-size="38" fill="#f0f0f0" opacity="0.2">2</text>
+    <text x="440" y="85"  font-size="38" fill="#ff9500" opacity="0.15">3</text>
+    <text x="440" y="135" font-size="38" fill="#ff9500" opacity="0.3">F</text>
+    <text x="440" y="185" font-size="38" fill="#ff9500" opacity="0.5">R</text>
+    <text x="440" y="235" font-size="38" fill="#ff9500" opacity="0.7">I</text>
+    <text x="440" y="285" font-size="38" fill="#ff9500" opacity="0.9">9</text>
+    <text x="440" y="335" font-size="38" fill="#ff9500" opacity="1.0">7</text>
+    <text x="440" y="385" font-size="38" fill="#ff9500" opacity="0.4">0</text>
+    <text x="440" y="435" font-size="38" fill="#ff9500" opacity="0.15">5</text>
+    <rect width="512" height="512" fill="url(#fadeTop)" rx="100" ry="100"/>
+    <rect width="512" height="512" fill="url(#fadeBot)" rx="100" ry="100"/>
+  </g>
+  <rect x="86" y="188" width="340" height="136" rx="16" fill="#1a1a1a" opacity="0.95"/>
+  <rect x="86" y="188" width="340" height="136" rx="16" fill="none" stroke="#ff9500" stroke-width="2.5"/>
+  <text x="256" y="248" font-family="'Bebas Neue', 'Space Mono', monospace" font-size="52" fill="#ff9500" text-anchor="middle" letter-spacing="2">MAR 18</text>
+  <text x="256" y="302" font-family="'Bebas Neue', 'Space Mono', monospace" font-size="42" fill="#f0f0f0" text-anchor="middle" letter-spacing="3">WEDNESDAY</text>
+</svg>
